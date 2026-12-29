@@ -6,10 +6,12 @@ So far, a 32-byte message gets from one program to another in about a microsecon
 
 | One-way, 32-byte UDP, tuned | Median | 99th percentile | Max |
 | --- | --- | --- | --- |
-| Linux kernel, program sleeping | 9.46 µs | 12.2 µs | 145 µs |
-| Linux kernel, program spinning | 6.48 µs | 10.0 µs | 379 µs |
-| Onload (kernel bypass, ordinary sockets) | 1.36 µs | 2.46 µs | 8.1 µs |
-| ef_vi (raw access to the card) | 1.00 µs | 2.33 µs | 5.4–6.9 µs |
+| Linux kernel, program sleeping | 9.0–9.7 µs | 9.8–11.9 µs | 253–256 µs |
+| Linux kernel, program spinning | 6.0 µs | 7.0–7.5 µs | 248–264 µs |
+| Onload (kernel bypass, ordinary sockets) | 1.35 µs | 2.26 µs | 4.4–6.5 µs |
+| ef_vi (raw access to the card) | 0.99–1.01 µs | 1.94–1.99 µs | 5.3–5.7 µs |
+
+Ranges are the lowest and highest of three runs of a million round trips each. Raw data and system state: [`results/2026-12-29_1753-tuned/`](results/2026-12-29_1753-tuned/summary.md).
 
 How these were measured, and what tuning changed, is in [Part 1](docs/part-1.md).
 

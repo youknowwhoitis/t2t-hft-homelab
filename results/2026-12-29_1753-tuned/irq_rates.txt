@@ -1,0 +1,5 @@
+interrupts per second over 10 s (lines below 20/s hidden)
+  LOC      376/s  per CPU: 280 96 0 0   Local timer interrupts
+  128      128/s  per CPU: 0 128 0 0   PCI-MSI-0000:00:14.0 0-edge xhci_hcd
+  CAL       28/s  per CPU: 14 13 1 0   Function call interrupts
+  TLB       21/s  per CPU: 11 10 0 0   TLB shootdowns

@@ -1,0 +1,4 @@
+onload: app-handler: sfnt-pingpong (/usr/libexec/onload/apps/sfnt-pingpong)
+onload: Use -v option to see which tuning options are being automatically applied.
+sfnt-pingpong: server: waiting for client to connect...
+sfnt-pingpong: server: client connected

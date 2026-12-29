@@ -12,4 +12,4 @@ One folder per session of `bench/run-ladder.sh`, named by date, time and label, 
 | `efvi-*.<run>.yaml` | eflatency's own summary of that run |
 | `irq_rates.txt`, `jitter.txt` | The noise checks |
 
-`system.txt` leaves out MAC addresses, serial numbers and disk IDs.
+Nothing here identifies the machine: `system.txt` leaves out MAC addresses, serial numbers and disk IDs, and `run-ladder.sh` scrubs the host name and any MAC-derived interface names (`wlx…`, `enx…`) from every output.

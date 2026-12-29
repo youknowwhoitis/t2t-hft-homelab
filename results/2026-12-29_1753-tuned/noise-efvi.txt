@@ -1,0 +1,11 @@
+# ef_vi_version_str: 9.2.2.115 ef_vi
+# NIC(s) 2 -1
+# udp payload len: 32:32:1
+# iterations: 10000000
+# warmups: 10000
+# frame len: 74
+# TX mode: Alternatives
+# RX event type: EF_EVENT_TYPE_RX
+paylen	mean	min	50%	95%	99%	max
+32	2.069	1.773	1.993	2.319	3.906	16.659
+mean round-trip time: 2.069 usec

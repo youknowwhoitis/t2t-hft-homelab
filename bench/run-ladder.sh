@@ -184,6 +184,10 @@ done
 [[ ",$RUNGS," == *,noise,* ]] && noise
 
 gzip -9 -f "$OUT"/*.raw.txt 2>/dev/null
+# sfnt-pingpong prints the host name and every interface on the machine. USB network
+# adapters are named after their MAC address (wlx..., enx...), so scrub those before publishing.
+sed -i -E -e "s/$(hostname)/<host>/g" -e 's/(wlx|enx)[0-9a-f]{12}/\1<removed>/g' \
+  -e 's/([0-9a-f]{2}:){5}[0-9a-f]{2}/<mac>/g' "$OUT"/*.txt
 python3 "$REPO/bench/summarise.py" "$OUT" >"$OUT/summary.md"
 [[ -n ${SUDO_USER:-} ]] && chown -R "$SUDO_USER": "$OUT"
 echo
