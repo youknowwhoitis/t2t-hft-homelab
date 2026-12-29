@@ -1,0 +1,9 @@
+# built binaries
+bench/jitter
+*.o
+
+# uncompressed raw timings (run-ladder.sh gzips them)
+results/**/*.raw.txt
+
+__pycache__/
+*.pyc
