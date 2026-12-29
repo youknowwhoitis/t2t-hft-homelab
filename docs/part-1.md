@@ -56,19 +56,13 @@ The board came with a card that said everything I needed:
 
 One check I relied on was useless: the corner holes. They are symmetric, so they line up whichever way round the board is.
 
-**Proving the board survived.** Before trying again, I plugged the board straight into the workstation by USB-C. It came up as a u-blox M8 receiver (UBX-M8030, firmware SPG 3.01) on `/dev/ttyACM0`, got a 3D fix and stayed cool. The board was fine; my mounting wasn't.
+**Proving the board survived.** Before trying again, I plugged the board straight into the workstation by USB-C. It came up as a u-blox M8 receiver (UBX-M8030, firmware SPG 3.01) on `/dev/ttyACM0`, got a 3D fix and stayed cool. A 3D fix means the receiver picked up enough satellites, at least four, to calculate its position: latitude, longitude and altitude. The board was fine; my mounting wasn't.
 
 **Third time right:** supercapacitors and the metal shield facing up, the USB-C socket at the same end as the Pi's USB ports. `vcgencmd get_throttled` returned `0x0` (no power problems), and `i2cdetect -y 1` showed the GPS at 42 and the real-time clock at 52. Swapping the header extender on the way bent a few of the Pi's pins, which straightened out with care.
 
 ![The board fitted correctly, components up, over the Pi](img/part-1/gps-right.jpg)
 
 *Fitted correctly: components up, over the Pi, on its own bit of wood.*
-
-Earlier, testing the Pi's pins on a breadboard, I had the ribbon cable on backwards too. The red stripe marks pin 1, and it belongs at the end with the Pi's LEDs:
-
-![Ribbon cable on backwards: red stripe at the USB end](img/part-1/ribbon-reversed.jpg)
-
-*The ribbon's red stripe at the wrong end. Turned round, every pin tested fine.*
 
 ### Serial, gpsd and chrony
 
@@ -107,25 +101,10 @@ Two smaller Pi gotchas:
 
 The trading card goes in the CPU's slot, because a trip through the chipset adds latency. The Mellanox goes in slot 3: full length, but only four lanes wired, through the chipset. That gives it 31.5 Gb/s, enough for two 10G ports. `lspci` confirmed 8 GT/s x8 for the Solarflare and 8 GT/s x4 for the Mellanox.
 
-### The card that wasn't unseated
-
-From one photo I was sure the Solarflare wasn't in its slot: a row of gold contacts was plainly visible above it. Those turned out to be a separate set of contacts on a raised edge, which never go into the slot. The real connector sits under the card's label, down in the slot.
-
-![The Solarflare fully seated: the visible contacts are on a raised edge](img/part-1/solarflare-seated.jpg)
-
-*The visible gold contacts never go in the slot. The labels are blurred.*
-
-`lspci` had the final word: 8 GT/s at full x8 width. Trust the link report over a photo.
-
 ### Firmware and licence
 
 - AMD ships the Solarflare utilities (`sfupdate`, `sfboot`, `sfkey`) only as an RPM. On Debian, `alien` converts it to a package. The "NOKEY" warning it prints is harmless.
 - `sfupdate` took the firmware from 8.5.0.1002 to 8.6.2.1000, the ultra-low-latency variant (`rx1 tx1` in `ethtool -i`). The driver's `mcdi nvram ... rc=-22` messages during the update are harmless.
-- `sfboot boot-type=disabled` turned off the Solarflare's network-boot ROM. The Mellanox still shows its own (FlexBoot) at power-on, which is harmless. I left the Dell firmware on it alone.
-
-![The Mellanox FlexBoot screen at power-on](img/part-1/flexboot.jpg)
-
-*The Mellanox's network-boot screen. No need to press Ctrl-B; it carries on by itself.*
 
 ### Is it really a Plus?
 
