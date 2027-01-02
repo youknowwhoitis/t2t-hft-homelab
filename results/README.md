@@ -13,3 +13,5 @@ One folder per session of `bench/run-ladder.sh`, named by date, time and label, 
 | `irq_rates.txt`, `jitter.txt` | The noise checks |
 
 Nothing here identifies the machine: `system.txt` leaves out MAC addresses, serial numbers and disk IDs, and `run-ladder.sh` scrubs the host name and any MAC-derived interface names (`wlx…`, `enx…`) from every output.
+
+One known fault: `jitter.txt` in `2027-01-02_1233-screens-off/` shows a 336 µs stall that the tool caused itself, by touching fresh memory mid-measurement. `bench/jitter.c` was fixed straight after; see Part 2.

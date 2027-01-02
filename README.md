@@ -4,23 +4,23 @@ A low-latency trading lab at home, built to measure **tick-to-trade** the way tr
 
 So far, a 32-byte message gets from one program to another in about a microsecond, one way, over a metre of copper:
 
-| One-way, 32-byte UDP, tuned | Median | 99th percentile | Max |
+| One-way, 32-byte UDP, tuned, screens off | Median | 99th percentile | Max |
 | --- | --- | --- | --- |
-| Linux kernel, program sleeping | 9.0–9.7 µs | 9.8–11.9 µs | 253–256 µs |
-| Linux kernel, program spinning | 6.0 µs | 7.0–7.5 µs | 248–264 µs |
-| Onload (kernel bypass, ordinary sockets) | 1.35 µs | 2.26 µs | 4.4–6.5 µs |
-| ef_vi (raw access to the card) | 0.99–1.01 µs | 1.94–1.99 µs | 5.3–5.7 µs |
+| Linux kernel, program sleeping | 9.0–9.6 µs | 9.4–10.1 µs | 248–252 µs |
+| Linux kernel, program spinning | 6.0 µs | 6.6–7.0 µs | 245–248 µs |
+| Onload (kernel bypass, ordinary sockets) | 1.34–1.35 µs | 1.54 µs | 1.9–8.3 µs |
+| ef_vi (raw access to the card) | 0.99 µs | 1.19 µs | 1.5–8.4 µs |
 
-Ranges are the lowest and highest of three runs of a million round trips each. Raw data and system state: [`results/2026-12-29_1753-tuned/`](results/2026-12-29_1753-tuned/summary.md).
+Ranges are the lowest and highest of three runs of a million round trips each. Raw data and system state: [`results/2027-01-02_1233-screens-off/`](results/2027-01-02_1233-screens-off/summary.md).
 
-How these were measured, and what tuning changed, is in [Part 1](docs/part-1.md).
+How these were measured, and what tuning changed, is in [Part 1](docs/part-1.md). Switching the screens off took ef_vi's 99th percentile from about 2 µs to 1.2 µs, and why is in [Part 2](docs/part-2.md). The rare 8 µs maximums are still unexplained.
 
 ## The series
 
 | Part | Topic | Status |
 | --- | --- | --- |
 | 1 | [Building the lab and the latency ladder](docs/part-1.md) | Done |
-| 2 | Hunting a 5 µs stall that Linux can't see, and hardware timestamps | Next |
+| 2 | [Hunting a 5 µs stall that Linux can't see](docs/part-2.md), and hardware timestamps | In progress |
 | 3 | The exchange: Nasdaq TotalView-ITCH 5.0 replayed over UDP multicast, a matching engine and FIX order entry | Planned |
 | 4 | The trader: a simple market maker, built with kernel sockets, Onload and ef_vi | Planned |
 | 5 | Tick-to-trade measured on the wire, and watching the tail | Planned |
@@ -40,7 +40,7 @@ How these were measured, and what tuning changed, is in [Part 1](docs/part-1.md)
 ```
 docs/       one write-up per part
 setup/      lab-up.sh, the isolated-core boot entry, NetworkManager and time-server config
-bench/      run-ladder.sh and the tools it uses: jitter.c, irq_rates.py, slow_share.py, summarise.py
+bench/      run-ladder.sh and the tools it uses: jitter.c, memstall.c, irq_rates.py, slow_share.py, summarise.py
 results/    raw data from each run, with the system state it ran under
 ```
 
@@ -63,7 +63,7 @@ bench/run-ladder.sh -l tuned
 
 ## How this was made
 
-AI helped with troubleshooting, some of the helper scripts in `setup/` and `bench/`, and polishing the writing. The hardware, the builds and every measurement are mine.
+No vibe coding or AI slop. AI helped with troubleshooting, wrote some of the helper scripts in `setup/` and `bench/` (which I've read and run myself), made the charts and polished the writing. The hardware, the builds and every measurement are mine.
 
 ## Licence
 

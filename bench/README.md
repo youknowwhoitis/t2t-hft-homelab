@@ -7,11 +7,12 @@
 | [`slow_share.py`](slow_share.py) | Finds the slow group in raw round-trip times, and whether it follows a message count or a clock |
 | [`irq_rates.py`](irq_rates.py) | Interrupts per second on each CPU over a short window |
 | [`jitter.c`](jitter.c) | Spins on one core reading the CPU's clock, and reports every stall over 1 µs |
+| [`memstall.c`](memstall.c) | The same, but every step reads from a buffer bigger than the caches, so stalls in the memory path show up too |
 
 ## run-ladder.sh
 
 ```
-make -C bench                         # builds jitter, once
+make -C bench                         # builds jitter and memstall, once
 bench/run-ladder.sh                   # all rungs, 3 runs each
 bench/run-ladder.sh -l turbo-on       # adds a label to the results folder
 bench/run-ladder.sh -s efvi-alt -r 5  # one rung, 5 runs

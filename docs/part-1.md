@@ -134,11 +134,11 @@ To save typing, I ran the test server in a `while true` loop in the background, 
 
 ## What the numbers say
 
-Tuning didn't make the typical message any faster, since the hardware sets that, but Onload's worst case dropped from 154 µs to 4.4–6.5 µs, and in trading it's the slow message that costs money. The kernel paths still hit about 250 µs at worst in every run, which Part 2 looks into. Turbo Boost made results drift between runs and single short runs mislead, so every number here is at least a million samples and three runs with Turbo off.
+Tuning didn't make the typical message any faster, since the hardware sets that, but Onload's worst case dropped from 154 µs to 4.4–6.5 µs, and in trading it's the slow message that costs money. The kernel paths still hit about 250 µs at worst in every run, which I'll come back to later in the series. Turbo Boost made results drift between runs and single short runs mislead, so every number here is at least a million samples and three runs with Turbo off.
 
 ## What's next
 
-One thing in this part didn't add up for me: about 1.4% of round trips are slow, because of a short stall that happens about 2,900 times a second and that the OS can't see. Pinpointing where it comes from is Part 2.
+One thing in this part didn't add up for me: about 1.4% of round trips are slow, because of a short stall that happens about 2,900 times a second and that the OS can't see. Pinpointing where it comes from is [Part 2](part-2.md).
 
 ## Reproduce it
 

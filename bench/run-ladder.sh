@@ -88,7 +88,7 @@ state() {
 state >"$OUT/system.txt"
 
 # ---- one-shot server + client
-SERVER_PID="" BG_PID=""
+SERVER_PID="" BG_PID="" CLIENT_PID=""
 stop_server() {
   [[ -n $SERVER_PID ]] || return 0
   kill -0 "$SERVER_PID" 2>/dev/null && kill "$SERVER_PID" 2>/dev/null
@@ -96,6 +96,7 @@ stop_server() {
   SERVER_PID=""
 }
 cleanup() {
+  if [[ -n $CLIENT_PID ]]; then kill "$CLIENT_PID" 2>/dev/null; wait "$CLIENT_PID" 2>/dev/null; fi
   stop_server
   if [[ -n $BG_PID ]]; then kill "$BG_PID" 2>/dev/null; wait "$BG_PID" 2>/dev/null; fi
 }
@@ -117,8 +118,12 @@ run_pair() {
     SERVER_PID=""
     return 1
   fi
-  timeout "$CLIENT_TIMEOUT" "$@" >"$OUT/$name.txt" 2>&1
+  # run in the background and wait for it, so Ctrl-C stops the run at once
+  timeout "$CLIENT_TIMEOUT" "$@" >"$OUT/$name.txt" 2>&1 &
+  CLIENT_PID=$!
+  wait "$CLIENT_PID"
   rc=$?
+  CLIENT_PID=""
   for i in 1 2 3 4 5; do kill -0 "$SERVER_PID" 2>/dev/null || break; sleep 1; done
   stop_server
   if [[ $rc -eq 0 ]]; then echo "done"; else echo "failed ($rc), see $name.txt"; fi

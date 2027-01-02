@@ -1,0 +1,6 @@
+clock 3.504 GHz, ran 10 s, threshold 1000 ns
+stalls: 6 = 1 per second
+length: 1-2 us 0, 2-5 us 5, 5-10 us 0, over 10 us 1
+length: median 3.16 us, longest 336.07 us
+commonest spacing between stalls (us: count):  3: 1  461: 1  465: 1  498: 1  580: 1
+SMIs during the run: 0

@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <string.h>
 #include <time.h>
 #include <x86intrin.h>
 
@@ -36,6 +37,12 @@ int main(int argc, char **argv) {
     while (now() - t0 < 0.5)
         ;
     double ghz = (__rdtsc() - c0) / ((now() - t0) * 1e9);
+
+    // Touch the result arrays before measuring. Otherwise the first stall we
+    // record also pays for the kernel finding and zeroing fresh memory for
+    // them, which shows up as one fake stall of a few hundred microseconds.
+    memset(at, 0xff, sizeof at);
+    memset(len, 0xff, sizeof len);
 
     uint64_t thr = thr_ns * ghz, end = __rdtsc() + (uint64_t)(secs * 1e9 * ghz);
     long n = 0;

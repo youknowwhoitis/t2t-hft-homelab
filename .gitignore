@@ -1,5 +1,6 @@
 # built binaries
 bench/jitter
+bench/memstall
 *.o
 
 # uncompressed raw timings (run-ladder.sh gzips them)

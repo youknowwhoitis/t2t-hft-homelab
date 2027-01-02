@@ -1,0 +1,44 @@
+onload: app-handler: sfnt-pingpong (/usr/libexec/onload/apps/sfnt-pingpong)
+onload: Use -v option to see which tuning options are being automatically applied.
+# date: Sat  2 Jan 12:35:59 GMT 2027
+# uname: Linux <host> 6.12.121+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64 GNU/Linux
+# cpu: model name	: Intel(R) Xeon(R) CPU E3-1245 v5 @ 3.50GHz
+# lspci: 00:1f.6 Ethernet controller: Intel Corporation Ethernet Connection (2) I219-LM (rev 31)
+# lspci: 01:00.0 Ethernet controller: AMD Solarflare SFC9220 10/40G Ethernet Controller (rev 02)
+# lspci: 01:00.1 Ethernet controller: AMD Solarflare SFC9220 10/40G Ethernet Controller (rev 02)
+# lspci: 02:00.0 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX-4 Lx]
+# lspci: 02:00.1 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX-4 Lx]
+# docker0: driver: bridge
+# docker0: version: 2.3
+# docker0: bus-info: N/A
+# eno1: driver: e1000e
+# eno1: version: 6.12.121+deb13-amd64
+# eno1: bus-info: 0000:00:1f.6
+# ens1f0: driver: sfc
+# ens1f0: version: 6.5.0.1001
+# ens1f0: bus-info: 0000:01:00.0
+# ens3f1np1: driver: mlx5_core
+# ens3f1np1: version: 6.12.121+deb13-amd64
+# ens3f1np1: bus-info: 0000:02:00.1
+# wlx<removed>: driver: mt7921u
+# wlx<removed>: version: 6.12.121+deb13-amd64
+# wlx<removed>: bus-info: 2-6:1.0
+# ram: MemTotal:       32760424 kB
+# cmdline: /root/cns-sfnettest/src/sfnt-pingpong --affinity 3;2 --sizes=32 --maxms=60000 --miniter=1000000 --maxiter=1000000 udp 10.10.20.2
+# version: 2ca5378-modified
+# src: 42643375d2cb42a934e50f4e5bd55e8e
+# tsc_hz: 3503935283
+# LD_PRELOAD=libonload.so
+# EF_CTPIO_MODE=ct
+# EF_TPH_MODE=2
+# EF_TCP_FASTSTART_IDLE=0
+# EF_EPOLL_MT_SAFE=1
+# EF_POLL_USEC=100000
+# EF_CTPIO_SWITCH_BYPASS=1
+# EF_TCP_FASTSTART_INIT=0
+# server LD_PRELOAD=libonload.so
+# percentile=99
+# reporting: 1/2 RTT
+#
+#	size	mean	min	median	max	%ile	stddev	iter
+	32	1370	1308	1346	7770	1536	57	1000000

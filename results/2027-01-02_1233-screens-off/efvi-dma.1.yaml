@@ -1,0 +1,15 @@
+# eflatency test
+---
+datetime: Sat Jan  2 12:34:21 2027
+ef_vi_version_str: 9.2.2.115 ef_vi
+nics: [ 2, -1 ]
+udp_payload_len: { start: 32, end: 32, step: 1 }
+frame_len: { start: 74, end: 74, step: 1 }
+iterations: 1000000
+warmups: 10000
+tx_mode: DMA
+rx_event_type: EF_EVENT_TYPE_RX
+vi_flags: 0x0
+ping_or_pong: ping
+results:
+  - { payload_len: 32, frame_len: 74, mean: 2922, min: 2806, median: 2895, 95%: 3052, 99%: 3105, max: 4001, runtime_mean: 2932 }

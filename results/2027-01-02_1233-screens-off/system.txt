@@ -1,0 +1,43 @@
+date:          2027-01-02T12:33:27+00:00
+repo commit:   20f503f
+system:        ThinkStation P310 (30AT000FUS)
+bios:          FWKT54A  , 06/24/2016
+cpu:           Intel(R) Xeon(R) CPU E3-1245 v5 @ 3.50GHz
+kernel:        6.12.121+deb13-amd64
+cmdline:       BOOT_IMAGE=/boot/vmlinuz-6.12.121+deb13-amd64 root=UUID=<removed> ro quiet isolcpus=2-3 nohz_full=2-3 rcu_nocbs=2-3 irqaffinity=0-1 nosmt intel_idle.max_cstate=1 processor.max_cstate=1 nowatchdog
+online cpus:   0-3
+isolated:      2-3
+nohz_full:     2-3
+governor:      performance
+no_turbo:      1
+huge pages:    256
+irqbalance:    inactive
+onload:        Onload 9.2.2.115 
+sfnt-pingpong: /root/cns-sfnettest/src/sfnt-pingpong --maxms=60000 --miniter=1000000 --maxiter=1000000
+eflatency:     /home/gabriel/Downloads/onload-9.2.2.115/build/gnu_x86_64/tests/ef_vi/eflatency
+layout:        client ens1f0 on CPU 3, server ens1f1 in netns sf2 on CPU 2
+message:       32-byte UDP payload, 1000000 round trips per eflatency run, 3 runs per rung
+
+== NICs
+driver: sfc
+version: 6.5.0.1001
+firmware-version: 8.6.2.1000 rx1 tx1
+bus-info: 0000:01:00.0
+driver: sfc
+version: 6.5.0.1001
+firmware-version: 8.6.2.1000 rx1 tx1
+bus-info: 0000:01:00.1
+
+== PCIe links
+01:00.0 Ethernet controller: AMD Solarflare SFC9220 10/40G Ethernet Controller (rev 02)
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 8GT/s, Width x8
+01:00.1 Ethernet controller: AMD Solarflare SFC9220 10/40G Ethernet Controller (rev 02)
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 8GT/s, Width x8
+02:00.0 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX-4 Lx]
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 8GT/s, Width x4 (downgraded)
+02:00.1 Ethernet controller: Mellanox Technologies MT27710 Family [ConnectX-4 Lx]
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 8GT/s, Width x4 (downgraded)

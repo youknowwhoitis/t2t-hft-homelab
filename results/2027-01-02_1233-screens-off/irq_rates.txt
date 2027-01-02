@@ -1,0 +1,3 @@
+interrupts per second over 10 s (lines below 20/s hidden)
+  LOC      333/s  per CPU: 273 60 0 0   Local timer interrupts
+  129      116/s  per CPU: 116 0 0 0   PCI-MSI-0000:00:14.0 0-edge xhci_hcd
