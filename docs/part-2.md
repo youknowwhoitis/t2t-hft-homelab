@@ -109,7 +109,7 @@ sudo -v && xset dpms force off && sleep 3 && sudo bench/run-ladder.sh -l screens
 The measurements are mine. These are what I checked the explanations against.
 
 - [Intel Xeon E3-1245 v5 specifications](https://www.intel.com/content/www/us/en/products/sku/88173/specifications.html): the CPU has graphics built in (HD Graphics P530).
-- [The Linux graphics driver's comment on display buffer refills](https://lab.nexedi.cn/kirr/linux/-/commit/bcc24fb42585dc9f490cf7789a917358414bdab5) (kernel commit `bcc24fb4`, 2009): how long a refill takes depends on the memory's speed and number of channels, and a refill that comes too late shows up as flicker.
+- [The Linux graphics driver's comment on display buffer refills](https://patchwork.kernel.org/project/intel-gfx/patch/20090831102431.0fe54148@jbarnes-g45/) (a 2009 patch to the Intel graphics driver, kernel commit `bcc24fb4`): how long a refill takes depends on the memory's speed and number of channels, and a refill that comes too late shows up as flicker.
 - [Cavicchioli, Capodieci and Bertogna, "Memory Interference Characterization between CPU cores and integrated GPUs in Mixed-Criticality Platforms", ETFA 2017](https://hipert.unimore.it/people/marko/papers/ETFA17.pdf): the CPU cores and the built-in graphics share one memory controller and slow each other down.
 - [Linux kernel: Transparent Hugepage Support](https://docs.kernel.org/admin-guide/mm/transhuge.html): the kernel takes one page fault per 2 MB of memory touched, and each one has a bigger page to clear.
 - [GNU coreutils: `timeout`](https://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html): without `--foreground`, `timeout` puts the command in a process group of its own, so Ctrl-C doesn't reach it.
